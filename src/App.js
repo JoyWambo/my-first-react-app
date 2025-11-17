@@ -1,4 +1,4 @@
-import React, { Fragment } from "react";
+import React from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import {
   Navbar,
@@ -11,97 +11,100 @@ import {
   Button,
 } from "react-bootstrap";
 
-// Importing React Fragment for wrapping multiple elements without adding extra DOM nodes
-// Importing Bootstrap CSS for styling
-// Importing React Bootstrap components for UI elements
-
 function App() {
-  // Main App component function
+  // Product data with online image URLs
+  const products = [
+    {
+      title: "Sneakers",
+      img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+      description: "Stylish sneakers for everyday comfort.",
+    },
+    {
+      title: "Sunglasses",
+      img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500&q=80",
+      description: "Trendy sunglasses for sunny days.",
+    },
+    {
+      title: "Handbag",
+      img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&q=80",
+      description: "Elegant handbag for your essentials.",
+    },
+  ];
 
   return (
-    <Fragment>
-      {/* Using React Fragment to wrap the app content */}
+    <React.Fragment>
       <div className="App">
-        {/* Navbar component from React Bootstrap */}
-        <Navbar bg="light" expand="lg">
+        {/* NAVBAR */}
+        <Navbar bg="dark" variant="dark" expand="lg" className="py-3 shadow-sm">
           <Container>
-            <Navbar.Brand href="#home">My React App</Navbar.Brand>
+            <Navbar.Brand href="#home">Fashion Store</Navbar.Brand>
             <Navbar.Toggle aria-controls="basic-navbar-nav" />
             <Navbar.Collapse id="basic-navbar-nav">
-              <Nav className="me-auto">
+              <Nav className="ms-auto">
                 <Nav.Link href="#home">Home</Nav.Link>
-                <Nav.Link href="#about">About</Nav.Link>
+                <Nav.Link href="#products">Products</Nav.Link>
                 <Nav.Link href="#contact">Contact</Nav.Link>
               </Nav>
             </Navbar.Collapse>
           </Container>
         </Navbar>
 
-        {/* Heading element */}
-        <h1 className="text-center mt-4">Welcome to My First React App</h1>
+        {/* HEADING */}
+        <h1 className="text-center mt-4">Welcome to Fashion Store</h1>
 
-        {/* Simple form using React Bootstrap Form component */}
-        <Container className="mt-4">
-          <Form>
-            <Form.Group className="mb-3" controlId="formBasicEmail">
-              <Form.Label>Email address</Form.Label>
-              <Form.Control type="email" placeholder="Enter email" />
-              <Form.Text className="text-muted">
-                We'll never share your email with anyone else.
-              </Form.Text>
-            </Form.Group>
-
-            <Form.Group className="mb-3" controlId="formBasicPassword">
-              <Form.Label>Password</Form.Label>
-              <Form.Control type="password" placeholder="Password" />
-            </Form.Group>
-
-            <Button variant="primary" type="submit">
-              Submit
-            </Button>
-          </Form>
-        </Container>
-
-        {/* Container with Row and Col for responsive cards */}
-        <Container className="mt-4">
-          <Row>
-            <Col md={4}>
-              {/* First Card */}
-              <Card>
-                <Card.Body>
-                  <Card.Title>Card 1</Card.Title>
-                  <Card.Text>
-                    This is the first card. It contains some sample text.
-                  </Card.Text>
-                </Card.Body>
-              </Card>
-            </Col>
-            <Col md={4}>
-              {/* Second Card */}
-              <Card>
-                <Card.Body>
-                  <Card.Title>Card 2</Card.Title>
-                  <Card.Text>
-                    This is the second card. It contains some sample text.
-                  </Card.Text>
-                </Card.Body>
-              </Card>
-            </Col>
-            <Col md={4}>
-              {/* Third Card */}
-              <Card>
-                <Card.Body>
-                  <Card.Title>Card 3</Card.Title>
-                  <Card.Text>
-                    This is the third card. It contains some sample text.
-                  </Card.Text>
-                </Card.Body>
-              </Card>
-            </Col>
+        {/* HORIZONTAL PRODUCT CARDS */}
+        <Container id="products" className="mt-4">
+          <Row className="g-4">
+            {products.map((product, idx) => (
+              <Col md={4} key={idx}>
+                <Card className="shadow-sm h-100">
+                  <Card.Img
+                    variant="top"
+                    src={product.img}
+                    alt={product.title}
+                    style={{ height: "250px", objectFit: "cover" }}
+                  />
+                  <Card.Body>
+                    <Card.Title>{product.title}</Card.Title>
+                    <Card.Text>{product.description}</Card.Text>
+                    <Button variant="primary">Shop Now</Button>
+                  </Card.Body>
+                </Card>
+              </Col>
+            ))}
           </Row>
         </Container>
+
+        {/* CONTACT FORM */}
+        <Container className="mt-5 mb-5">
+          <Card className="p-4 shadow-sm">
+            <h3 className="mb-3 text-center">Contact Us</h3>
+            <Form>
+              <Form.Group className="mb-3" controlId="formEmail">
+                <Form.Label>Email address</Form.Label>
+                <Form.Control type="email" placeholder="Enter email" />
+                <Form.Text className="text-muted">
+                  We'll never share your email with anyone else.
+                </Form.Text>
+              </Form.Group>
+
+              <Form.Group className="mb-3" controlId="formMessage">
+                <Form.Label>Message</Form.Label>
+                <Form.Control
+                  as="textarea"
+                  rows={3}
+                  placeholder="Write your message"
+                />
+              </Form.Group>
+
+              <Button variant="success" type="submit" className="w-100">
+                Submit
+              </Button>
+            </Form>
+          </Card>
+        </Container>
       </div>
-    </Fragment>
+    </React.Fragment>
   );
 }
 
